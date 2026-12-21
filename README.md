@@ -1,6 +1,8 @@
 # Entropy production in locally rewiring networks
 
-Lean 4 proofs for the paper *Entropy Production in Locally Rewiring Networks*.
+The paper *Entropy Production in Locally Rewiring Networks* and the Lean 4 proofs of its main results.
+
+Read the paper: [PDF](paper/entropy-production-rewiring.pdf) · [Markdown source](paper/manuscript/main.md)
 
 ## What is proved
 
@@ -45,3 +47,17 @@ lake env lean Audit.lean
 ```
 
 The last command fails if any theorem named in the paper is missing, or uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. The Lean version and all dependencies are pinned.
+
+## Build the paper
+
+With Python 3, [Pandoc](https://pandoc.org) and XeLaTeX installed, run:
+
+```sh
+./paper/build.sh
+```
+
+This writes `paper/entropy-production-rewiring.pdf`. The figures are TikZ sources in `paper/viz/`.
+
+## Licence
+
+Everything in this repository is under the [Apache License 2.0](LICENSE).

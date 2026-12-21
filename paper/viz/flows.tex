@@ -1,0 +1,34 @@
+% Illustrative probability fluxes (not jump rates) on three states.
+% Clockwise A->B->C->A runs along the outer side of each pair.
+\begingroup
+\input{viz/graph-style.tex}%
+\begin{tikzpicture}[network,
+  config/.style={circle,draw=tdInk!80,line width=.9pt,fill=white,
+                 minimum size=19pt,font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont},
+  flow/.style={line width=#1,-{Stealth[length=6.5pt,width=5.9pt]}},
+  amount/.style={font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont}]
+  \path[use as bounding box] (0,0) rectangle (14.6,4.61);
+  \draw[ruleline] (7.3,.06) -- (7.3,4.56);
+  \node[panel] at (.12,4.37) {(a) Detailed balance};
+  \node[panel] at (7.72,4.37) {(b) Steady circulation};
+
+  % Parallel shafts encode the same units throughout (0.9 pt per unit).
+  \foreach \x/\cw/\ccw/\tint in {3.5/2/2/tdInk!75,11.1/3/1/inkblue} {
+    \begin{scope}[shift={(\x,.69)}]
+      \node[config] (A) at (0,2.80) {A};
+      \node[config] (B) at (2.10,0) {B};
+      \node[config] (C) at (-2.10,0) {C};
+      \pgfmathsetlengthmacro{\outerwidth}{.9pt*\cw}
+      \pgfmathsetlengthmacro{\innerwidth}{.9pt*\ccw}
+      \foreach \start/\angle/\len in {A/-53.130102/3.5,B/180/4.2,C/53.130102/3.5} {
+        \begin{scope}[shift={(\start.center)},rotate=\angle]
+          \draw[\tint,flow=\outerwidth] (.50,.15) -- (\len-.50,.15);
+          \draw[tdInk!75,flow=\innerwidth] (\len-.50,-.15) -- (.50,-.15);
+          \node[amount,text=\tint] at (.5*\len,.43) {\cw};
+          \node[amount] at (.5*\len,-.43) {\ccw};
+        \end{scope}
+      }
+    \end{scope}
+  }
+\end{tikzpicture}%
+\endgroup%

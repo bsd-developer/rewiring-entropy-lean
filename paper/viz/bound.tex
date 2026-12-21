@@ -1,0 +1,26 @@
+% Schematic axes. The segment and the shaded region start at n_0.
+% Both corners on the bound have y/x = 0.3 in drawing coordinates.
+\begingroup
+\input{viz/graph-style.tex}%
+\begin{tikzpicture}[network,
+  axis/.style={tdInk!80,line width=.8pt,-{Stealth[length=5pt,width=4.6pt]}},
+  guide/.style={tdMute!75,line width=.65pt,dash pattern=on 2pt off 2.4pt},
+  axislabel/.style={font=\sffamily\fontsize{9.5}{11.5}\selectfont}]
+  \path[use as bounding box] (0,0) rectangle (11.9,4.35);
+  \begin{scope}[shift={(1.08,.60)}]
+    \fill[tdOrange!15] (3,0) -- (3,.9) -- (10,3) -- (10,0) -- cycle;
+    \draw[guide] (0,.9) -- (3,.9) -- (3,0);
+    \draw[axis] (0,0) -- (10.60,0);
+    \draw[axis] (0,0) -- (0,3.28);
+    \draw[tdInk!80,line width=.8pt] (-.08,.9) -- (0,.9) (3,0) -- (3,-.08);
+    \node[left=4.5pt] at (0,.9) {$4cn_0$};
+    \node[below=5pt] at (3,0) {$n_0$};
+    \node[axislabel,anchor=west] at (0,3.52) {Entropy production rate, $\sigma$};
+    \node[axislabel,anchor=east] at (10.60,-.32) {Number of sites, $n$};
+    \draw[inkblue,line width=1.65pt,line cap=butt] (3,.9) -- (10,3);
+    \node[text=inkblue,font=\fontsize{10.5}{12}\selectfont]
+      at (5.50,2.18) {$\sigma=4cn$};
+    \node[axislabel,text=tdOrange!58!tdInk] at (7.10,.86) {Excluded by Theorem F};
+  \end{scope}
+\end{tikzpicture}%
+\endgroup%

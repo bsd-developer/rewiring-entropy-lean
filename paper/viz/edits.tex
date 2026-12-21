@@ -1,0 +1,63 @@
+% Draw the same labelled vertices in both states. GraphEdits.lean, Edit.
+\begingroup
+\input{viz/graph-style.tex}%
+\begin{tikzpicture}[network]
+  \path[use as bounding box] (0,0) rectangle (14.6,5.5);
+  \foreach \x in {4.8,9.8} \draw[ruleline] (\x,.74) -- (\x,5.5);
+  \node[panel] at (.12,5.27) {(a) Exchange};
+  \node[panel] at (5.12,5.27) {(b) Slide};
+  \node[panel] at (10.12,5.27) {(c) Triangle toggle};
+  \foreach \x in {2.3,7.3,12.3} \draw[editstep] (\x,3.11) -- (\x,2.56);
+
+  % In (a) the white bridge at the crossing denotes two disjoint edges.
+  \foreach \y/\state in {3.55/0,1.03/1} {
+    \begin{scope}[shift={(2.3,\y)}]
+      \coordinate (l) at (-1.43,0);
+      \coordinate (b) at (-.72,.99);
+      \coordinate (r) at (.72,.99);
+      \coordinate (s) at (1.43,0);
+      \draw[retained] (b) -- (r);
+      \ifnum\state=0
+        \draw[cut] (l) -- (b) (r) -- (s);
+      \else
+        \draw[added] (l) -- (r);
+        \draw[added,preaction={draw=white,line width=5.8pt}] (b) -- (s);
+      \fi
+      \foreach \v in {l,b,r,s} \node[site] at (\v) {};
+      \node[left=5pt] at (l) {$\ell$};
+      \node[above=4.6pt] at (b) {$b$};
+      \node[above=4.6pt] at (r) {$r$};
+      \node[right=5pt] at (s) {$s$};
+    \end{scope}
+    \foreach \x/\toggle in {7.3/0,12.3/1} {
+      \begin{scope}[shift={(\x,\y)}]
+        \coordinate (u) at (-1.04,0);
+        \coordinate (v) at (1.04,0);
+        \coordinate (a) at (0,.99);
+        \ifnum\toggle=0
+          \draw[retained] (u) -- (v);
+          \ifnum\state=0
+            \draw[cut] (u) -- (a);
+          \else
+            \draw[added] (v) -- (a);
+          \fi
+        \else
+          \draw[retained] (u) -- (a) -- (v);
+          \ifnum\state=1
+            \draw[added] (u) -- (v);
+          \fi
+        \fi
+        \foreach \z in {u,v,a} \node[site] at (\z) {};
+        \node[left=5pt] at (u) {$u$};
+        \node[above=4.6pt] at (a) {$a$};
+        \node[right=5pt] at (v) {$v$};
+      \end{scope}
+    }
+  }
+  \draw[ruleline] (.02,.58) -- (14.58,.58);
+  \foreach \x/\kind/\key in {2.3/cut/Removed,7.3/added/Added,12.3/retained/Unchanged} {
+    \draw[\kind] (\x-1.17,.17) -- (\x-.35,.17);
+    \node[detail,anchor=west] at (\x-.12,.17) {\key};
+  }
+\end{tikzpicture}%
+\endgroup%

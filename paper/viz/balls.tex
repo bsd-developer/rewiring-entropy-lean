@@ -1,0 +1,44 @@
+% Radius two, four neighbours per centre, same edge lengths in both drawings.
+\begingroup
+\input{viz/graph-style.tex}%
+\begin{tikzpicture}[network,
+  first/.style={site,minimum size=6pt,fill=tdOrange!90!tdInk},
+  second/.style={site,minimum size=5.7pt,fill=tdBlue},
+  branch/.style={tdInk!66,line width=.9pt}]
+  \path[use as bounding box] (0,0) rectangle (14.6,4.95);
+  \draw[ruleline] (7.3,.05) -- (7.3,4.91);
+  \node[panel] at (.12,4.72) {(a) Square grid};
+  \node[panel] at (7.72,4.72) {(b) Four-regular tree};
+  \foreach \x/\istree/\shell/\total in {3.5/0/8/13,11.1/1/12/17} {
+    \begin{scope}[shift={(\x,2.47)},x=.88cm,y=.88cm]
+      % Each first neighbour has one radial and two lateral edges.
+      \foreach \angle in {0,90,180,270} {
+        \begin{scope}[rotate=\angle]
+          \draw[branch] (0,0) -- (2,0);
+          \ifnum\istree=0
+            \draw[branch] (1,1) -- (1,-1);
+          \else
+            \foreach \turn in {-60,60} \draw[branch] (1,0) -- ++(\turn:1);
+          \fi
+        \end{scope}
+      }
+      \node[site,minimum size=7.5pt] at (0,0) {};
+      \foreach \angle in {0,90,180,270} {
+        \begin{scope}[rotate=\angle]
+          \node[first] at (1,0) {};
+          \node[second] at (2,0) {};
+          \ifnum\istree=0
+            \node[second] at (1,1) {};
+            \draw[inkblue,line width=.8pt] (1,1) circle[radius=5.35pt];
+          \else
+            \foreach \turn in {-60,60} \path (1,0) ++(\turn:1) node[second] {};
+          \fi
+        \end{scope}
+      }
+    \end{scope}
+    \node[font=\fontsize{10.5}{12}\selectfont] at (\x,.21)
+      {$1+\textcolor{tdOrange!70!tdInk}{4}+\textcolor{inkblue}{\shell}
+        =\mathbf{\total}$};
+  }
+\end{tikzpicture}%
+\endgroup%

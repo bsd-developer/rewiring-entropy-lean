@@ -1,0 +1,47 @@
+% D=3. The four exterior neighbours are x,y,z,t in left-to-right order.
+% From (b) to (c) move z 3->4->5, y 1->2->3->4, x 0->1->2->3.
+% This keeps the patch connected and no vertex exceeds degree three.
+\begingroup
+\input{viz/graph-style.tex}%
+\begin{tikzpicture}[network]
+  \path[use as bounding box] (0,0) rectangle (14.6,6.6);
+  \draw[ruleline] (7.3,.08) -- (7.3,6.57);
+  \draw[ruleline] (.02,3.30) -- (14.58,3.30);
+  \foreach \x/\y/\stage/\heading in {
+     0/3.40/0/{(a) Initial patch},
+     7.6/3.40/1/{(b) Delete one edge},
+     0/0/2/{(c) After eight slides},
+     7.6/0/3/{(d) Close the pendant triangle}} {
+    \begin{scope}[shift={(\x,\y)}]
+      \node[panel] at (.12,2.95) {\heading};
+      \foreach \j in {0,...,5} \coordinate (p\j) at (.73+1.07*\j,1.95);
+      \coordinate (p1) at (1.80,1.06);
+      \ifnum\stage=3
+        \fill[tdBlue!10] (p0) -- (p1) -- (p2) -- cycle;
+        \draw[added] (p0) -- (p2);
+      \fi
+      \ifnum\stage=0
+        \draw[cut] (p0) -- (p2);
+      \fi
+      \draw[retained] (p0) -- (p1) -- (p2) -- (p3) -- (p4) -- (p5);
+      \ifnum\stage<2
+        \def\outgoing{x/0/.73,y/1/1.80,z/3/3.94}%
+      \else
+        \def\outgoing{x/3/3.94,y/4/5.01,z/5/5.69}%
+      \fi
+      \ifcase\stage \def\linkstyle{retained}\or \def\linkstyle{cut}\or
+                    \def\linkstyle{added}\or \def\linkstyle{retained}\fi
+      \foreach \v/\j/\px in \outgoing {
+        \draw[\linkstyle] (p\j) -- (\px,.50) node[exterior] {};
+        \node at (\px,.17) {$\v$};
+      }
+      \draw[retained] (p5) -- (6.47,.50) node[exterior] {};
+      \node at (6.47,.17) {$t$};
+      \foreach \j in {0,...,5} {
+        \node[site] at (p\j) {};
+        \node[above=5pt] at (p\j) {$p_{\j}$};
+      }
+    \end{scope}
+  }
+\end{tikzpicture}%
+\endgroup%

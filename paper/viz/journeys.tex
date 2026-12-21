@@ -1,0 +1,61 @@
+% Rail.lean, Views.lean, RouteOdds.lean. Only the path and attachments
+% are drawn. The two rows in (b) are trials on distinct copies of (a).
+\begingroup
+\input{viz/graph-style.tex}%
+\begin{tikzpicture}[network]
+  \path[use as bounding box] (0,0) rectangle (14.6,8.28);
+  \node[panel] at (.12,8.08) {(a) Two pendant triangles on the same graph};
+  \begin{scope}[shift={(0,6.96)}]
+    \foreach \x/\direction/\trialmark/\idx in {1.88/1/{}/1,12.72/-1/{'}/{L-1}} {
+      \begin{scope}[shift={(\x,0)},xscale=\direction]
+        \fill[tdBlue!9] (-1.13,.47) -- (0,0) -- (-1.13,-.47) -- cycle;
+        \draw[retained] (-1.13,.47) -- (-1.13,-.47) -- (0,0)
+                         -- (-1.13,.47) (0,0) -- (1.37,0) -- (1.99,0);
+        \foreach \pos in {(-1.13,.47),(-1.13,-.47),(0,0),(1.37,0)}
+          \node[site] at \pos {};
+        \node at (-1.54,.47) {$a\trialmark$};
+        \node at (-1.54,-.47) {$w\trialmark_0$};
+        \node[above=5pt] at (0,0) {$b\trialmark$};
+        \node[below=5pt] at (1.37,0) {$x_{\idx}$};
+        \node at (2.64,0) {$\cdots$};
+      \end{scope}
+    }
+    \draw[retained] (5.17,0) -- (9.43,0);
+    \foreach \x/\idx in {5.82/{i-1},7.30/i,8.78/{i+1}} {
+      \node[site] at (\x,0) {};
+      \node[below=5pt] at (\x,0) {$x_{\idx}$};
+    }
+  \end{scope}
+  \draw[ruleline] (.02,6.09) -- (14.58,6.09);
+  \node[panel] at (.12,5.70) {(b) Opposite exchanges at an interior site};
+  \draw[editstep] (6.08,4.12) -- (8.52,4.12) node[midway,above=4pt] {$e$};
+  \draw[editstep] (8.52,1.12) -- (6.08,1.12) node[midway,above=4pt] {$e'$};
+  % The pre-edit state of one row is locally the post-edit state
+  % of the other. The marked middle edge is present in all four states.
+  \foreach \x/\side/\y/\trialmark/\reach/\kind in {
+    3.1/-1/3.54/{}/-1/cut,11.5/1/3.54/{}/-1/added,
+    3.1/-1/.54/{'}/1/added,11.5/1/.54/{'}/1/cut} {
+    \begin{scope}[shift={(\x,\y)}]
+      \coordinate (b) at (.94*\side,.80);
+      \coordinate (a) at (.94*\side,1.46);
+      \draw[retained] (a) -- (b) -- (0,0);
+      \draw[retained] (a) -- ++(.44*\reach,0);
+      \node at (.94*\side+.75*\reach,1.46) {$\cdots$};
+      \draw[\kind] (1.88*\side,0) -- (b) (0,0) -- (-1.88*\side,0);
+      \node[site] at (b) {};
+      \node[site] at (a) {};
+      \node[right=5pt] at (b) {$b\trialmark$};
+      \node at (.94*\side-.33*\reach,1.46) {$a\trialmark$};
+      \foreach \xx/\idx in {-1.88/{i-1},0/i,1.88/{i+1}} {
+        \node[site] at (\xx,0) {};
+        \node[below=5pt] at (\xx,0) {$x_{\idx}$};
+      }
+    \end{scope}
+  }
+  \foreach \x/\pair in {3.1/{q_e=q_{\bar e'}},11.5/{q_{\bar e}=q_{e'}}} {
+    \draw[ruleline] (\x-2.45,2.54) -- (\x+2.45,2.54);
+    \node[fill=white,inner xsep=8pt,text=inkblue,
+          font=\fontsize{10.5}{12}\selectfont] at (\x,2.54) {$\pair$};
+  }
+\end{tikzpicture}%
+\endgroup%

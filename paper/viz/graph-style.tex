@@ -1,0 +1,15 @@
+% Common drawing grammar. Each input is scoped to one figure.
+\tikzset{
+  network/.style={x=1cm,y=1cm,line cap=round,line join=round,
+    every node/.style={inner sep=0pt,outer sep=0pt,text=tdInk,
+                       font=\fontsize{9.25}{11}\selectfont}},
+  panel/.style={anchor=west,font=\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont},
+  detail/.style={font=\sffamily\fontsize{8.5}{10.5}\selectfont,text=tdMute},
+  ruleline/.style={tdLine,line width=.5pt},
+  retained/.style={tdInk!82,line width=1.05pt},
+  cut/.style={tdOrange!90!tdInk,line width=1.75pt,dash pattern=on 3.2pt off 3.2pt},
+  added/.style={tdBlue,line width=1.85pt},
+  editstep/.style={tdMute,line width=.85pt,-{Stealth[length=5.3pt,width=4.6pt]}},
+  site/.style={circle,fill=tdInk,minimum size=5.2pt},
+  exterior/.style={circle,fill=white,draw=tdInk,line width=.9pt,minimum size=5.2pt}
+}%
