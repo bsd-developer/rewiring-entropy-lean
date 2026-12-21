@@ -1,6 +1,6 @@
 ---
 title: Entropy Production in Locally Rewiring Networks
-author: Physics Lab
+author: BSD Developer
 date: 21 December 2026
 lang: en-GB
 abstract: |
